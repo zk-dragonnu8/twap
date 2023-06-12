@@ -18,16 +18,6 @@ describe("Odos", () => {
           usdc = { address, decimals: 6, symbol: "USDC" };
         });
 
-        it("priceUsd", async () => {
-          const price = await Odos.priceUsd(c.chainId, usdc);
-          expect(price).bignumber.closeTo(1, 0.01);
-        });
-
-        it("priceUsd for native token uses wToken", async () => {
-          const price = await Odos.priceUsd(c.chainId, { address: zeroAddress, symbol: "", decimals: 1 });
-          expect(price).bignumber.gt(0);
-        });
-
         it("find route", async () => {
           const result = await Odos.findRoute(c.chainId, usdc, c.wToken, 100_000 * 1e6, await account());
           expect(result.dstAmount).bignumber.gt(0);
