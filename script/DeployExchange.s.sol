@@ -5,7 +5,6 @@ import "forge-std/Test.sol";
 import "forge-std/Script.sol";
 
 import {IExchange} from "src/IExchange.sol";
-import {ParaswapExchange} from "src/exchange/ParaswapExchange.sol";
 import {ExchangeV2} from "src/exchange/ExchangeV2.sol";
 
 contract DeployExchange is Script {
